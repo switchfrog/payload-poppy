@@ -1,0 +1,67 @@
+{
+  "name": "payload-poppy",
+  "version": "0.1.0",
+  "description": "Personal Agent Protocol (Poppy 1.0) discovery and RFC 9728 OAuth metadata for Payload CMS 3 and Next.js App Router",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "author": "Switchfrog",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/switchfrog/payload-poppy.git"
+  },
+  "homepage": "https://github.com/switchfrog/payload-poppy#readme",
+  "bugs": "https://github.com/switchfrog/payload-poppy/issues",
+  "keywords": [
+    "payload",
+    "payloadcms",
+    "nextjs",
+    "poppy",
+    "personal-agent-protocol",
+    "oauth",
+    "well-known",
+    "rfc9728",
+    "mcp",
+    "app-router"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/index.mjs",
+  "types": "./dist/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "default": "./dist/index.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "tsdown src/index.ts --format esm --dts --clean",
+    "prepack": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.spec.ts",
+    "check:package": "npm run build && node scripts/pack.ts"
+  },
+  "peerDependencies": {
+    "payload": "^3.0.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.6",
+    "@types/node": "26.6.12",
+    "graphql": "16.15.0",
+    "payload": "3.97.0",
+    "publint": "0.3.25",
+    "tsdown": "0.23.11",
+    "typescript": "7.1.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "poppy-core": "^0.1.0"
+  }
+}

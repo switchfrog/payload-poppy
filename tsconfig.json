@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": true,
+    "rewriteRelativeImportExtensions": true,
+    "types": ["node"],
+    "paths": {
+      "payload-poppy": ["./src/index.ts"],
+      "poppy-core": ["../../packages/poppy-core/src/index.ts"]
+    }
+  },
+  "include": ["src", "tests", "scripts"]
+}

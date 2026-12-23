@@ -1,0 +1,11 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "payload-poppy",
+  "description": "Serve Personal Agent Protocol (Poppy 1.0) discovery (/.well-known/poppy.json) and RFC 9728 OAuth protected-resource metadata from Payload CMS 3 on the Next.js App Router.",
+  "excludeFolders": [".github", "dist", "fixture", "scripts", "tests"],
+  "rules": [
+    "Add poppyPlugin(options) to payload.config.ts and export GET, HEAD, POST, PUT, PATCH, DELETE, OPTIONS from createPoppyHandlers(config) in explicit App Router route.ts files.",
+    "Do not mount next-poppy route handlers or proxy alongside payload-poppy on /.well-known/*; only poppyHeaders() in next.config.ts composes.",
+    "Place scope descriptions under top-level auth (not oauth), allowlist exact public hosts, and never put secrets in PoppyOptions."
+  ]
+}
